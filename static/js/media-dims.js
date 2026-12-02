@@ -351,5 +351,249 @@ const MEDIA_DIMS = {
  "static/media/wy_seq2seq.jpg": [
   500,
   300
+ ],
+ "static/media/bmt.svg": [
+  706,
+  307
+ ],
+ "static/media/erc26_lab_corridor.jpg": [
+  960,
+  540
+ ],
+ "static/media/erc26_lab_corridor.mp4": [
+  960,
+  540
+ ],
+ "static/media/erc26_leaderboard.jpg": [
+  1919,
+  878
+ ],
+ "static/media/erc26_nyu_indoor.jpg": [
+  960,
+  540
+ ],
+ "static/media/erc26_nyu_indoor.mp4": [
+  960,
+  540
+ ],
+ "static/media/erc26_panama.jpg": [
+  960,
+  676
+ ],
+ "static/media/erc26_panama.mp4": [
+  960,
+  676
+ ],
+ "static/media/erc26_recap.jpg": [
+  1280,
+  720
+ ],
+ "static/media/erc26_recap.mp4": [
+  1280,
+  720
+ ],
+ "static/media/explore_sasa.jpg": [
+  1282,
+  366
+ ],
+ "static/media/explore_sasa.mp4": [
+  1282,
+  366
+ ],
+ "static/media/explore_tello.jpg": [
+  1280,
+  720
+ ],
+ "static/media/explore_tello.mp4": [
+  1280,
+  720
+ ],
+ "static/media/forest_deadtree.jpg": [
+  1280,
+  640
+ ],
+ "static/media/forest_deadtree.mp4": [
+  1280,
+  640
+ ],
+ "static/media/forest_deadtree_full.jpg": [
+  1600,
+  900
+ ],
+ "static/media/forest_floor.webp": [
+  900,
+  1210
+ ],
+ "static/media/forest_hv22_flythrough.jpg": [
+  720,
+  720
+ ],
+ "static/media/forest_hv22_flythrough.mp4": [
+  720,
+  720
+ ],
+ "static/media/forest_layer_ground.jpg": [
+  640,
+  678
+ ],
+ "static/media/forest_layer_ground.mp4": [
+  640,
+  678
+ ],
+ "static/media/forest_layer_lidar.jpg": [
+  640,
+  678
+ ],
+ "static/media/forest_layer_lidar.mp4": [
+  640,
+  678
+ ],
+ "static/media/forest_layer_trunks.jpg": [
+  640,
+  678
+ ],
+ "static/media/forest_layer_trunks.mp4": [
+  640,
+  678
+ ],
+ "static/media/forest_no_gnss_match.jpg": [
+  2000,
+  944
+ ],
+ "static/media/forest_rock_compare.jpg": [
+  1280,
+  640
+ ],
+ "static/media/forest_rock_compare.mp4": [
+  1280,
+  640
+ ],
+ "static/media/forest_rock_tour.jpg": [
+  720,
+  720
+ ],
+ "static/media/forest_rock_tour.mp4": [
+  720,
+  720
+ ],
+ "static/media/forest_rock_varjo.jpg": [
+  720,
+  672
+ ],
+ "static/media/forest_rock_varjo.mp4": [
+  720,
+  672
+ ],
+ "static/media/forest_seg_ground_cover.jpg": [
+  1080,
+  1080
+ ],
+ "static/media/forest_seg_ground_model.jpg": [
+  1080,
+  1080
+ ],
+ "static/media/forest_seg_trees_model.jpg": [
+  1080,
+  1080
+ ],
+ "static/media/forest_seg_trees_species.jpg": [
+  1080,
+  1080
+ ],
+ "static/media/forest_species.jpg": [
+  1280,
+  640
+ ],
+ "static/media/forest_species.mp4": [
+  1280,
+  640
+ ],
+ "static/media/forest_stand_pk.jpg": [
+  1850,
+  1450
+ ],
+ "static/media/forest_stand_splat.jpg": [
+  1850,
+  1450
+ ],
+ "static/media/forward_fig1.png": [
+  1360,
+  880
+ ],
+ "static/media/forward_viz.jpg": [
+  1280,
+  720
+ ],
+ "static/media/forward_viz.mp4": [
+  1280,
+  720
+ ],
+ "static/media/gsdrone_crash.jpg": [
+  720,
+  720
+ ],
+ "static/media/gsdrone_crash.mp4": [
+  720,
+  720
+ ],
+ "static/media/gsdrone_lawnmower.jpg": [
+  1280,
+  668
+ ],
+ "static/media/gsdrone_lawnmower.mp4": [
+  1280,
+  668
+ ],
+ "static/media/jager_showcase.jpg": [
+  1280,
+  720
+ ],
+ "static/media/jager_showcase.mp4": [
+  1280,
+  720
+ ],
+ "static/media/jagersim_drive.jpg": [
+  1280,
+  720
+ ],
+ "static/media/jagersim_drive.mp4": [
+  1280,
+  720
+ ],
+ "static/media/jagersim_panel.jpg": [
+  1280,
+  720
+ ],
+ "static/media/jagersim_panel.mp4": [
+  1280,
+  720
+ ],
+ "static/media/jagersim_sensors.jpg": [
+  1280,
+  360
+ ],
+ "static/media/jagersim_sensors.mp4": [
+  1280,
+  360
+ ],
+ "static/media/specvqgan.svg": [
+  705,
+  263
+ ],
+ "static/media/splatstream_hv24.jpg": [
+  1280,
+  730
+ ],
+ "static/media/splatstream_hv24.mp4": [
+  1280,
+  730
+ ],
+ "static/media/splatstream_room.jpg": [
+  1280,
+  720
+ ],
+ "static/media/splatstream_room.mp4": [
+  1280,
+  720
  ]
 };

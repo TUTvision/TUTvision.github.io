@@ -156,7 +156,7 @@
   let openId = null;
 
   function detailsHtml(p) {
-    const sup = SUPERVISORS[p.supervisor];
+    const sups = [].concat(p.supervisor).map((k) => SUPERVISORS[k]);
     const main = p.media
       ? `<div class="details-media${p.media.portrait ? " is-portrait" : ""}">${mediaEl(p.media, "details-main")}</div>`
       : "";
@@ -164,7 +164,7 @@
       ? `<div class="columns is-multiline is-centered gallery${p.gallery.every((g) => g.portrait) ? " is-mobile" : ""}">${p.gallery
           .map(
             (g) => `<div class="column ${g.portrait ? "is-4" : p.gallery.length === 1 ? "is-10" : "is-6-tablet"}">
-              <figure class="gallery-item${g.portrait ? " is-portrait" : ""}">${mediaEl(g, "gallery-media", { controls: g.audio })}
+              <figure class="gallery-item${g.portrait ? " is-portrait" : ""}">${mediaEl(g, "gallery-media", { controls: g.audio || g.controls })}
               ${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure></div>`
           )
           .join("")}</div>`
@@ -185,7 +185,9 @@
         <div class="project-tags">${tagsHtml(p)}</div>
         <h2 class="title is-3 publication-title" id="details-title">${esc(p.title)}</h2>
         <div class="publication-authors">${authorsFull(p)}</div>
-        <div class="supervisor">Supervised by <a href="${esc(sup.url)}" target="_blank" rel="noopener">Prof. ${esc(sup.name)}</a></div>
+        <div class="supervisor">Supervised by ${sups
+          .map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">Prof. ${esc(s.name)}</a>`)
+          .join(" and ")}</div>
         <div class="publication-links">${linkButtons(p.links)}</div>
       </div>
       ${main}
@@ -325,7 +327,7 @@
     $("show-title").textContent = p.title;
     $("show-authors").textContent = p.authors.map((a) => a.name).join(", ");
     $("show-tldr").textContent = p.tldr;
-    $("show-qr").innerHTML = qrSvg(p.links.page || p.links.arxiv || p.links.paper || LAB.website);
+    $("show-qr").innerHTML = qrSvg(p.links.page || p.links.arxiv || p.links.paper || `${LAB.showcase}#${p.id}`);
     $("show-label").textContent = `${current + 1} / ${featured.length}`;
     restartTimer();
   }

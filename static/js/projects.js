@@ -13,7 +13,7 @@
  *   title, short
  *   authors     [{ name, url?, mark? }]
  *   note        optional footnote under the authors
- *   supervisor  "kamarainen" | "rahtu"
+ *   supervisor  "kamarainen" | "rahtu", or an array of both
  *   links       { paper, arxiv, page, code, video, data, models, challenge }
  *   media       { type: "video" | "image", src, poster?, portrait? } shown on the card
  *               (omit for a text-only card)
@@ -22,7 +22,8 @@
  *   abstractLabel  heading for the text block ("Abstract" by default)
  *   abstract    [paragraph, ...]
  *   highlights  optional [string, ...]
- *   gallery     optional [{ type, src, poster?, caption, portrait?, audio? }]
+ *   gallery     optional [{ type, src, poster?, caption, portrait?, audio?, controls? }]
+ *               (controls: true shows player controls, for longer clips)
  *   youtube     optional [{ id, title }]
  */
 
@@ -31,6 +32,7 @@ const LAB = {
   fullName: "Computer Vision Group, Tampere University",
   website: "https://research.tuni.fi/vision/",
   github: "https://github.com/TUTvision",
+  showcase: "https://tutvision.github.io/",
 };
 
 const PEOPLE = {
@@ -55,6 +57,8 @@ const PEOPLE = {
   melekhov: { name: "Iaroslav Melekhov", url: "https://imelekhov.com" },
   seiskari: { name: "Otto Seiskari", url: "https://oseiskar.github.io" },
   pajarinen: { name: "Joni Pajarinen" },
+  van: { name: "Vinh Van", url: "https://vinhvd749.github.io/" },
+  bhowmik: { name: "Abhimanyu Bhowmik" },
 };
 
 const P = (key, mark) => ({ ...PEOPLE[key], mark });
@@ -78,6 +82,12 @@ const THEMES = {
     nav: "Aerial",
     icon: "fa-helicopter",
     blurb: "Open drone platforms, robust state estimation and air-ground robot teams in the field.",
+  },
+  forest: {
+    label: "Forest Robotics & Simulation",
+    nav: "Forest",
+    icon: "fa-tree",
+    blurb: "Forest field robots, their simulated twins, and forest machine data brought into 3D.",
   },
   learning: {
     label: "Robot Learning & Control",
@@ -103,6 +113,41 @@ const SUPERVISORS = { kamarainen: PEOPLE.kamarainen, rahtu: PEOPLE.rahtu };
 
 const PROJECTS = [
   /* ============================================================ navigation */
+  {
+    id: "earthrover-challenge-iros2026",
+    theme: "navigation",
+    year: 2026,
+    venue: "IROS 2026 · 1st place",
+    title: "The Earth Rover Challenge at IROS 2026: Champions",
+    short: "EarthRover Challenge 2026",
+    authors: [A("Team ManseRobot, Tampere University"), P("kuruppu"), P("suomela"), P("bhowmik"), P("kamarainen")],
+    supervisor: "kamarainen",
+    featured: true,
+    links: {
+      page: "https://sasakuruppuarachchi.github.io/events/projects:%20robotic/2026/09/30/earth-rover-challenge-iros-2026-champions.html",
+      challenge: "https://earth-rover-challenge.github.io/",
+    },
+    media: { type: "video", src: "static/media/erc26_recap.mp4", poster: "static/media/erc26_recap.jpg" },
+    tldr: "First place overall out of 12 teams in Pittsburgh: one learned navigation stack drove sidewalk robots in cities, indoors with only a camera, and on a 50-mile marathon.",
+    abstractLabel: "Overview",
+    abstract: [
+      "Team ManseRobot from the Computer Vision Group won the Earth Rover Challenge at IROS 2026 in Pittsburgh (28–30 September 2026), finishing first overall with 12.50 points, ahead of NYU Self Drive (9.00) and ReviewIsit from Anna University (7.00). The challenge asks whether an AI policy can drive a sidewalk rover the way a human can. Every team drives the same standardised Earth Rover robots, deployed in cities around the world and controlled remotely over 4G with about half a second of latency, across four tracks: Urban (GPS checkpoints in Colón, La Plata and Selebi-Phikwe), Off-road and Indoor (image goals without GPS), and a new 50-mile Marathon from UC Berkeley to Stanford.",
+      "The system comes from two of our recent papers. The driving policy is the one from Data Scaling for Navigation in Unknown Environments (RA-L 2026), trained on thousands of hours of crowd-sourced driving data and retrained on the LUMI supercomputer to take RGB images with traversability maps and output actions through a diffusion head. SAM-TP traversability from GeNIE, projected into a bird's-eye-view map, acts as a safety layer that pushes motion away from untraversable space. Indoors, FAINT (ICRA 2026) navigates a topological map of images, localising with EigenPlaces place recognition. The team finished in the top two in the Urban, Indoor and Marathon tracks, and that consistency won the title. The work is being written up as ManseRover: Cross-Domain Navigation from Scaled Real Data and Simulation, targeting IROS 2027.",
+    ],
+    highlights: [
+      "Overall 1st place with 12.50 points; this follows our runner-up finish at ICRA 2025.",
+      "Urban: a complete 8/8-checkpoint run in Colón, Panama, with no interventions.",
+      "Indoor: 5/5 checkpoints with zero interventions, single-shot in the competition building at NYU.",
+      "Marathon: the best score of the event on the UC Berkeley to Stanford run.",
+    ],
+    gallery: [
+      { type: "video", src: "static/media/erc26_recap.mp4", poster: "static/media/erc26_recap.jpg", caption: "One-minute recap: one fleet, four tracks, first place (with sound).", audio: true },
+      { type: "video", src: "static/media/erc26_panama.mp4", poster: "static/media/erc26_panama.jpg", caption: "Urban track, Colón, Panama, at 30× speed: front camera with GPS checkpoints, traversability mask and the bird's-eye-view planner." },
+      { type: "video", src: "static/media/erc26_lab_corridor.mp4", poster: "static/media/erc26_lab_corridor.jpg", caption: "Indoor pipeline tested on a 67-image topological map of a Tampere University corridor." },
+      { type: "video", src: "static/media/erc26_nyu_indoor.mp4", poster: "static/media/erc26_nyu_indoor.jpg", caption: "Competition: the single-shot indoor run at NYU with a 242-image topological map." },
+      { type: "image", src: "static/media/erc26_leaderboard.jpg", caption: "Official final leaderboard (teams 1–11 of 12 shown)." },
+    ],
+  },
   {
     id: "navigation-scaling",
     theme: "navigation",
@@ -263,6 +308,131 @@ const PROJECTS = [
   },
 
   /* ==================================================================== 3d */
+  {
+    id: "forest-stand-360",
+    theme: "3d",
+    year: 2026,
+    venue: "Research demo 2026",
+    title: "A Whole Forest Stand from One 360° Camera Walk",
+    short: "Forest Stand from 360°",
+    authors: [P("van"), P("rahtu"), P("kamarainen")],
+    supervisor: ["rahtu", "kamarainen"],
+    featured: true,
+    links: { page: "https://vinhvd749.github.io/#forest" },
+    media: { type: "video", src: "static/media/forest_hv22_flythrough.mp4", poster: "static/media/forest_hv22_flythrough.jpg" },
+    tldr: "A 22-minute walk with a consumer 360° camera becomes a photorealistic, georeferenced Gaussian-splat model of a forest stand: no LiDAR, and no GNSS needed to place it on the map.",
+    abstractLabel: "Overview",
+    abstract: [
+      "A 1.02 km, 22-minute walk with a single consumer 360° camera (Insta360 ONE RS 1-Inch) through a forest stand on the Hervanta campus in Tampere gives a photorealistic model of the stand with 29.2 million Gaussians, scoring 19.75 dB PSNR on 312 held-out photos. The model sits in the Finnish national grid (ETRS-TM35FIN): the building walls seen by the splat and by a reference LiDAR scan both fall on the outline of the Tietotalo building on the National Land Survey basic map.",
+      "The stand can also be placed with no satellite receiver in the loop. Its 188 tree stems and its ground surface were matched, independently and from no prior, to the National Land Survey's free airborne laser scan. The two matches share nothing but the model and agree to 0.13 m, and both put the stand 1.25 m from where the phone's GNSS had placed it. Map layers are read straight from the splat: well-observed stems come out within 4–5 cm, and the bare earth under the vegetation within 11 cm, of a LiDAR survey (medians).",
+    ],
+    highlights: [
+      "29.2 M Gaussians from one 360° camera walk of 1.02 km.",
+      "Georeferenced without GNSS: two independent matches to the national laser scan agree to 0.13 m.",
+      "Trunk segmentation and bare-earth terrain extracted from the splat itself.",
+    ],
+    gallery: [
+      { type: "image", src: "static/media/forest_stand_splat.jpg", caption: "The whole stand, seen from above." },
+      { type: "image", src: "static/media/forest_stand_pk.jpg", caption: "Close-up at the Tietotalo building on the National Land Survey basic map." },
+      { type: "image", src: "static/media/forest_no_gnss_match.jpg", caption: "Placed on the map without GNSS: the stand's 188 stems (orange) matched to the national laser scan's tree tops (grey)." },
+      { type: "video", src: "static/media/forest_layer_trunks.mp4", poster: "static/media/forest_layer_trunks.jpg", caption: "Trunk segmentation: stems identified in the splat in orange." },
+      { type: "video", src: "static/media/forest_layer_lidar.mp4", poster: "static/media/forest_layer_lidar.jpg", caption: "Bare earth from the LiDAR reference, coloured by micro-relief, drawn inside the splat." },
+      { type: "video", src: "static/media/forest_layer_ground.mp4", poster: "static/media/forest_layer_ground.jpg", caption: "Ground terrain from the splat: paths, hollows and boulders under the trees." },
+    ],
+  },
+  {
+    id: "forest-floor-detail",
+    theme: "3d",
+    year: 2026,
+    venue: "Research demo 2026",
+    title: "The Forest Floor Up Close: Ground-Level Gaussian Splatting",
+    short: "Forest Floor Detail",
+    authors: [P("van"), P("rahtu"), P("kamarainen")],
+    supervisor: ["rahtu", "kamarainen"],
+    featured: true,
+    links: { page: "https://vinhvd749.github.io/#detail" },
+    media: { type: "video", src: "static/media/forest_rock_tour.mp4", poster: "static/media/forest_rock_tour.jpg" },
+    tldr: "A 4.4-minute walk around a mossy rock: lichen, moss, fallen leaves and roots stay sharp from half a metre away. 20.44 dB on unseen photos against 15.88 dB for Varjo Teleport on the same video.",
+    abstractLabel: "Overview",
+    abstract: [
+      "A 264-second walk around a mossy boulder with the same consumer 360° camera gives a 10 M-Gaussian model in which lichen on the stone, moss, fallen birch leaves, twigs and roots stay sharp from half a metre away. On 363 held-out photos (people excluded) it reaches 20.44 dB PSNR, SSIM 0.707 and LPIPS 0.290.",
+      "For comparison we gave Varjo Teleport the same 360° video, all 264 seconds of it, and flew both splats along the same camera path. Teleport scores 15.88 dB, SSIM 0.460 and LPIPS 0.519 on the same held-out photos, even though it trained on every frame of the video, the held-out ones included. Its Gaussian cap was left at the default 4 M and it stopped at 2.3 M.",
+    ],
+    gallery: [
+      { type: "video", src: "static/media/forest_rock_compare.mp4", poster: "static/media/forest_rock_compare.jpg", caption: "Left: ours. Right: Varjo Teleport. Same 360° recording, same camera path." },
+      { type: "video", src: "static/media/forest_rock_varjo.mp4", poster: "static/media/forest_rock_varjo.jpg", caption: "An earlier capture of the same site with the Teleport app on an iPhone 15 Pro, in Teleport's own viewer (a different recording, so not scored)." },
+    ],
+  },
+  {
+    id: "forest-deadwood",
+    theme: "3d",
+    year: 2026,
+    venue: "Research demo 2026",
+    title: "Combining Cameras: A Fallen Tree, Roots and All",
+    short: "Fallen Tree in 3D",
+    authors: [P("van"), P("rahtu"), P("kamarainen")],
+    supervisor: ["rahtu", "kamarainen"],
+    featured: true,
+    links: { page: "https://vinhvd749.github.io/#deadtree" },
+    media: { type: "video", src: "static/media/forest_deadtree.mp4", poster: "static/media/forest_deadtree.jpg" },
+    tldr: "A 360° camera and an action camera on one 12-minute walk give a 30 M-Gaussian model of 44 × 44 m of forest with fallen dead wood.",
+    abstractLabel: "Overview",
+    abstract: [
+      "A 12-minute walk with a consumer 360° camera and an action camera through 44 × 44 m of forest on the Hervanta campus, recorded on 13 October 2026. Both cameras go into one reconstruction of 30 million Gaussians. The model keeps the upturned root plate, the trunk lying across the slope and the forest floor around it.",
+    ],
+    gallery: [
+      { type: "image", src: "static/media/forest_deadtree_full.jpg", caption: "The root plate of the fallen tree in the reconstruction." },
+    ],
+    youtube: [{ id: "felw2DMTtu8", title: "Two minutes around the fallen tree" }],
+  },
+  {
+    id: "forest-species",
+    theme: "3d",
+    year: 2026,
+    venue: "Research demo 2026",
+    title: "What Grows Where: Tree Species and Ground Cover in a Gaussian Splat",
+    short: "Tree Species & Ground Cover",
+    authors: [P("van"), P("rahtu"), P("kamarainen")],
+    supervisor: ["rahtu", "kamarainen"],
+    featured: true,
+    links: { page: "https://vinhvd749.github.io/#labels" },
+    media: { type: "video", src: "static/media/forest_species.mp4", poster: "static/media/forest_species.jpg" },
+    tldr: "Every Gaussian carries a label: the species of its tree, or what covers the ground. 81 of 81 checked trunks named right, from photos of the same walk and no LiDAR.",
+    abstractLabel: "Overview",
+    abstract: [
+      "Every Gaussian in the fallen-tree model carries a label: the species of the tree it belongs to (Scots pine, Norway spruce, birch, aspen or other broadleaf) and, on the ground, what covers it, out of 18 ground-cover types such as dwarf shrubs, moss and lichen, leaf litter, dead wood and rock. The labels come from the photos of the same walk, with no LiDAR. 83 of 91 trunks get a species, and the rest are left unnamed rather than guessed; all 81 trunks checked on two plots were named right.",
+      "The same walk is also laid out as map layers: the forest floor seen from above with the trees removed, the height of the bare earth (6.5 m of fall across the plot), its micro-relief of hollows and hummocks, the ground cover in 25 cm cells and the canopy height, with every tree on top.",
+    ],
+    gallery: [
+      { type: "image", src: "static/media/forest_seg_trees_model.jpg", caption: "A render of the 3D model: spruces on the left, birches in the middle, a large pine on the right." },
+      { type: "image", src: "static/media/forest_seg_trees_species.jpg", caption: "The same view, every trunk coloured by species from base to top." },
+      { type: "image", src: "static/media/forest_seg_ground_model.jpg", caption: "A mossy boulder among lingonberry and bilberry, seen from above." },
+      { type: "image", src: "static/media/forest_seg_ground_cover.jpg", caption: "The same view, coloured by ground cover." },
+      { type: "image", src: "static/media/forest_floor.webp", caption: "The plot as a map: the forest floor from straight above, with the trees taken away." },
+    ],
+  },
+  {
+    id: "streaming-splat",
+    theme: "3d",
+    year: 2026,
+    venue: "Research demo 2026",
+    title: "Streaming Splat: Gaussian Splats That Build While You Scan",
+    short: "Streaming Splat",
+    authors: [P("van"), P("rahtu"), P("kamarainen")],
+    supervisor: ["rahtu", "kamarainen"],
+    featured: true,
+    links: { page: "https://vinhvd749.github.io/#streaming" },
+    media: { type: "video", src: "static/media/splatstream_room.mp4", poster: "static/media/splatstream_room.jpg" },
+    tldr: "The splat trains while the scan is still running, instead of after it: 29.1 dB on held-out views 8.2 minutes after the first image, on one RTX 3090.",
+    abstractLabel: "Overview",
+    abstract: [
+      "Using the AgiPIX sensor rig (LiDAR and a 360° camera) and a single RTX 3090, the Gaussian splat is trained live from the incoming stream rather than after capture. In a 143-second scan around an office room, the model reaches 29.1 dB on held-out views 8.2 minutes after the first image, with the rig and people masked out.",
+      "On a longer, 578 m walk from an office through a street into forest, training starts 1 min 18 s after the first image and ends at 20.1 dB on held-out views. Both runs are replayed from the recorded logs at capture speed.",
+    ],
+    gallery: [
+      { type: "video", src: "static/media/splatstream_hv24.mp4", poster: "static/media/splatstream_hv24.jpg", caption: "A 578 m, 10-minute walk from an office to the forest, at 30× speed." },
+    ],
+  },
   {
     id: "ags-mesh",
     theme: "3d",
@@ -440,6 +610,54 @@ const PROJECTS = [
 
   /* ================================================================ aerial */
   {
+    id: "gs-forest-drone-sim",
+    theme: "aerial",
+    year: 2026,
+    venue: "Research demo 2026",
+    title: "Flying Inside a Reconstructed Forest: Drone Simulation in a Gaussian-Splat World",
+    short: "Drone Sim in a 3DGS Forest",
+    authors: [P("van"), P("bhowmik"), P("rahtu"), P("kamarainen")],
+    supervisor: ["rahtu", "kamarainen"],
+    featured: true,
+    links: { page: "https://vinhvd749.github.io/#simulation" },
+    media: { type: "video", src: "static/media/gsdrone_crash.mp4", poster: "static/media/gsdrone_crash.jpg" },
+    tldr: "The Gaussian-splat reconstruction of a real forest becomes a physics world in NVIDIA Isaac Sim: drones fly, map and crash among real, reconstructed trunks.",
+    abstractLabel: "Overview",
+    abstract: [
+      "The hv22 forest stand, reconstructed from a single 360° camera walk on the Hervanta campus, is turned into a simulation world in NVIDIA Isaac Sim 6.0 with the Pegasus Simulator. The photorealistic splat provides what the drone's cameras see, and the reconstructed terrain and trunks provide what it collides with.",
+      "In the crash test, after a smooth curve through the forest, a 10 m/s dash clips a reconstructed tree trunk at 9.3 m/s; the motors cut and the drone tumbles onto the terrain, spinning at up to 22 rad/s and coming to rest after 1.7 s. This is real physics, not an animation. In an autonomous survey the drone flies 2 m above the ground at 1.8 m/s and builds a LiDAR map live: 373 m flown with 0.22 m path error (RMSE), never closer than 0.55 m to a trunk.",
+    ],
+    highlights: [
+      "Impact at 9.3 m/s, peak spin 22 rad/s, at rest after 1.7 s.",
+      "Autonomous lawnmower survey: 373 m at 1.8 m/s, 0.22 m RMSE path error.",
+    ],
+    gallery: [
+      { type: "video", src: "static/media/gsdrone_lawnmower.mp4", poster: "static/media/gsdrone_lawnmower.jpg", caption: "Autonomous survey, 2 m above the ground, with the LiDAR map built live (right), at 3× speed." },
+    ],
+  },
+  {
+    id: "autonomous-exploration-sim",
+    theme: "aerial",
+    year: 2026,
+    venue: "Research demo 2026",
+    title: "Autonomous Exploration and Inspection with Drones in Simulation",
+    short: "Autonomous Exploration",
+    authors: [P("kuruppu"), P("van")],
+    supervisor: "kamarainen",
+    featured: true,
+    links: { page: "https://vinhvd749.github.io/#exploration" },
+    media: { type: "video", src: "static/media/explore_sasa.mp4", poster: "static/media/explore_sasa.jpg" },
+    tldr: "Drones that decide by themselves where to fly and where to look next, with no prior map: through a snowy forest, and through an unknown building.",
+    abstractLabel: "Overview",
+    abstract: [
+      "A drone surveys a simulated snowy forest by itself, flying between the trunks: it picks its next goal, plans the path and builds its map as it flies. Everything runs onboard the drone in real time. This part is the work of Sasanka Kuruppu Arachchige.",
+      "In a second NVIDIA Isaac Sim scenario, a simulated DJI Tello explores an unknown building for 10 minutes using depth from its own camera, seeing 56% of the floor with zero collisions.",
+    ],
+    gallery: [
+      { type: "video", src: "static/media/explore_tello.mp4", poster: "static/media/explore_tello.jpg", caption: "A simulated DJI Tello explores an unknown building at 6× speed: 56% of the floor seen, 0 collisions.", controls: true },
+    ],
+  },
+  {
     id: "agipix",
     theme: "aerial",
     year: 2026,
@@ -552,6 +770,84 @@ const PROJECTS = [
   },
 
   /* ============================================================== learning */
+  /* ================================================================ forest */
+  {
+    id: "jager-robot",
+    theme: "forest",
+    year: 2026,
+    venue: "Robot platform 2026",
+    title: "JAGER: A Sensor-Rich Ground Robot for Forest Autonomy",
+    short: "JAGER Robot",
+    authors: [P("bhowmik")],
+    supervisor: "kamarainen",
+    featured: true,
+    links: {},
+    media: { type: "video", src: "static/media/jager_showcase.mp4", poster: "static/media/jager_showcase.jpg" },
+    tldr: "An AgileX Hunter 2.0 chassis carrying a 65 kg sensor and compute rig: Ouster lidar, Livox Mid-360, ZED X stereo cameras, a 360° camera and two Jetson AGX Orin.",
+    abstractLabel: "Overview",
+    abstract: [
+      "JAGER is our forest field robot, built on an AgileX Hunter 2.0 chassis with front Ackermann steering and rear drive. On top sits a payload rig built from MiniTec 45×135 aluminium beams: a slide-out compute drawer with two NVIDIA Jetson AGX Orin, a network switch, CAN and front I/O; a 60 V battery, a router and four work lights; and sensor cabling routed through sealed ports in the deck.",
+      "The sensor head on a single mast carries an Ouster OS1-64 lidar, a Livox Mid-360 lidar on dampers and a ZED X stereo camera. With the further ZED X and ZED X One cameras, an Insta360 X6 360° camera and an Xsens VN inertial and GNSS unit, the robot sees all around it. The whole rig is modelled in CAD, and the same as-built rig, at 64.7 kg, is driven in our Isaac Sim digital twin, JAGER-SIM.",
+    ],
+    highlights: [
+      "Chassis: AgileX Hunter 2.0, Ackermann steering, CAN-bus control.",
+      "Compute: two Jetson AGX Orin in a slide-out drawer.",
+      "Sensors: Ouster OS1-64, Livox Mid-360, ZED X stereo, ZED X One 4K cameras, Insta360 X6, Xsens VN.",
+    ],
+    gallery: [
+      { type: "video", src: "static/media/jagersim_drive.mp4", poster: "static/media/jagersim_drive.jpg", caption: "The same as-built rig driving in the photoreal Isaac Sim forest. See the JAGER-SIM project for more." },
+    ],
+  },
+  {
+    id: "jager-sim",
+    theme: "forest",
+    year: 2026,
+    venue: "Simulator 2026",
+    title: "JAGER-SIM: An Isaac Sim Digital Twin of a Forest Robot",
+    short: "JAGER-SIM",
+    authors: [P("bhowmik")],
+    supervisor: "kamarainen",
+    featured: true,
+    links: {},
+    media: { type: "video", src: "static/media/jagersim_drive.mp4", poster: "static/media/jagersim_drive.jpg" },
+    tldr: "The JAGER robot in photoreal NVIDIA Isaac Sim forests, with its real chassis controller emulated on CAN and every sensor of the as-built rig simulated with RTX rendering.",
+    abstractLabel: "Overview",
+    abstract: [
+      "JAGER-SIM is an NVIDIA Isaac Sim 6.0.1 simulator of the JAGER robot. The chassis controller is emulated on a virtual CAN bus exactly like the real robot, so the real ROS 2 driver talks to the simulator with the same frames it sends on the robot. Physics follows the hardware: Ackermann front steering with a pendulum front axle, rear drive with torque limits, the 64.7 kg payload rig from CAD, per-surface ground friction, rolling resistance and snow tyres.",
+      "The robot drives in procedural and photoreal worlds, including a 240 × 240 m Scots pine stand built from 1,410 scanned pines and spruces with ground cover, rocks, stumps and logs, under configurable weather, fog and wind that sways the trees. The as-built sensor rig is simulated with RTX sensors: Ouster OS1-64 and Livox Mid-360 lidars, ZED X stereo pairs, three ZED X One 4K cameras with auto exposure, the Insta360 X6 fisheye pair, and seven IMUs with noise models, all published on ROS 2.",
+    ],
+    highlights: [
+      "The real CAN driver runs unchanged against the simulator over vcan0.",
+      "Photoreal pine forests with weather, fog and wind.",
+      "Every sensor of the as-built rig in RTX: two lidars, seven cameras, a 360° camera and seven IMUs.",
+    ],
+    gallery: [
+      { type: "video", src: "static/media/jagersim_sensors.mp4", poster: "static/media/jagersim_sensors.jpg", caption: "Chase view (left) with the robot's simulated sensors (right): lidar chase and top views, seven cameras and the 360° panorama.", controls: true },
+      { type: "video", src: "static/media/jagersim_panel.mp4", poster: "static/media/jagersim_panel.jpg", caption: "The sensor panel: lidar coloured by height, camera tiles and the Insta360 X6 equirectangular panorama.", controls: true },
+    ],
+  },
+  {
+    id: "forward-3d",
+    theme: "forest",
+    year: 2026,
+    venue: "Data visualisation 2026",
+    title: "FORWARD in 3D: A Forest Machine's Sensor Log as a Scrubbable 3D Scene",
+    short: "FORWARD → 3D",
+    authors: [P("bhowmik")],
+    supervisor: "kamarainen",
+    featured: true,
+    links: {},
+    media: { type: "video", src: "static/media/forward_viz.mp4", poster: "static/media/forward_viz.jpg" },
+    tldr: "The public FORWARD dataset of a Komatsu 895 forwarder, rebuilt as a 3D scene: articulated machine, eight turning wheels, crane, RTK trail and wheel ruts on airborne-LiDAR terrain, in sync with 360° video and machine signals.",
+    abstractLabel: "Overview",
+    abstract: [
+      "FORWARD (Umeå University, CC BY 4.0) is a multimodal dataset of a Komatsu 895-2 cut-to-length forwarder working in rough terrain at Swedish harvest sites, with RTK-GNSS, CAN-bus signals, wheel IMUs, seat vibration, 360° video and helicopter LiDAR. We turn it into a scrubbable 3D scene with no ROS in the stack: one kinematic model of the machine, with a 27-frame transform tree, the articulated waist, the crane turret and eight wheels turning at their measured rates, exported to Rerun and Foxglove.",
+      "The machine is placed on the bare-earth terrain from the airborne LiDAR, and its bogies and waist follow the ground so that no wheel sinks into it. The ruts of the measured front wheels sit within 0.1 cm (median) of an independently produced 20 cm bare-earth surface, an end-to-end check of the whole chain from RTK to wheel contact. Alongside the 3D view, the recording carries the 360° and front/rear videos, energy per tonne-kilometre, wheel slip, attitude and seat-vibration spectra. Every sign convention was resolved against the data, and doing so turned up a factor-of-ten error in the documented unit of the fuel counter.",
+    ],
+    gallery: [
+      { type: "image", src: "static/media/forward_fig1.png", caption: "The Komatsu 895-2 model: what is measured, where, and which dimensions are known." },
+    ],
+  },
   {
     id: "seq2seq-tactile",
     theme: "learning",

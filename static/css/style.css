@@ -16,6 +16,7 @@
   --t-learning: #b45309;
   --t-imaging: #1d4ed8;
   --t-audio: #be185d;
+  --t-forest: #2f7d32;
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 0.5rem); }
@@ -71,6 +72,7 @@ a:hover { color: #6d4ff0; }
 .theme-learning { --t: var(--t-learning); }
 .theme-imaging { --t: var(--t-imaging); }
 .theme-audio { --t: var(--t-audio); }
+.theme-forest { --t: var(--t-forest); }
 .wall-tile::before { background: var(--t); }
 
 /* -------------------------------------------------------------- browsing */
